@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>World Explorer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="#">World Explorer</a>
+    <div class="nav-actions">
+      <a href="#countries">Countries</a>
+      <button id="theme" class="btn" type="button">Dark mode</button>
+    </div>
+  </nav>
+
+  <header class="search-section">
+    <div class="wrap">
+      <h1>Explore every country</h1>
+      <input id="search" type="search" placeholder="Search by country name" aria-label="Search countries by name">
+    </div>
+  </header>
+
+  <main class="wrap" id="countries">
+    <dl class="stats">
+      <div><dt>Countries shown</dt><dd id="statCount">–</dd></div>
+      <div><dt>Combined population</dt><dd id="statPop">–</dd></div>
+      <div><dt>Most populous shown</dt><dd id="statTop">–</dd></div>
+    </dl>
+
+    <div class="toolbar">
+      <div id="filters" class="filters" role="group" aria-label="Filter by continent"></div>
+      <label>Sort by
+        <select id="sort">
+          <option value="az">Name, A to Z</option>
+          <option value="za">Name, Z to A</option>
+          <option value="popDesc">Population, high to low</option>
+          <option value="popAsc">Population, low to high</option>
+        </select>
+      </label>
+      <button id="reset" class="btn">Reset</button>
+    </div>
+
+    <p id="notice" class="notice" hidden></p>
+    <div id="loader" class="state" role="status"><span class="spinner"></span>Loading countries…</div>
+    <div id="error" class="state" role="alert" hidden>
+      <p id="errorText"></p>
+      <button id="retry" class="btn">Try again</button>
+    </div>
+    <p id="empty" class="state" hidden>No country matches. Change the search or press Reset.</p>
+    <div id="grid" class="grid"></div>
+  </main>
+
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <button id="close" class="btn">← Back to countries</button>
+    <div id="details"></div>
+  </dialog>
+
+  <footer id="source">World Explorer</footer>
+  <script src="https://cdn.jsdelivr.net/npm/countries-and-timezones@3.11.0/dist/index.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
